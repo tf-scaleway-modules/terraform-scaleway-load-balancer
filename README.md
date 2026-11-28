@@ -35,8 +35,8 @@ resource "scaleway_vpc_private_network" "this" {
 }
 
 module "lb" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-load-balancer.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/load-balancer/scaleway"
+  version = "~> 1.0"
   name             = "my-lb"
   private_networks = { app = { pn_id = scaleway_vpc_private_network.this.id } }
 
@@ -66,8 +66,8 @@ resource "scaleway_domain_record" "this" {
 }
 
 module "lb" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-load-balancer.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/load-balancer/scaleway"
+  version = "~> 1.0"
   name            = "my-lb"
   public_endpoint = true
   ip_ids          = [scaleway_lb_ip.this.id]
