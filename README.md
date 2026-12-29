@@ -195,14 +195,14 @@ See [TESTING.md](TESTING.md): `mise run test` (unit), `mise run test-integration
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.0 |
 | <a name="requirement_scaleway"></a> [scaleway](#requirement\_scaleway) | ~> 2.93 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_scaleway"></a> [scaleway](#provider\_scaleway) | ~> 2.93 |
 
 ## Modules
@@ -212,7 +212,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [scaleway_lb.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/lb) | resource |
 | [scaleway_lb_acl.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/lb_acl) | resource |
 | [scaleway_lb_backend.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/lb_backend) | resource |
@@ -225,7 +225,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_allow_public_access"></a> [allow\_public\_access](#input\_allow\_public\_access) | Safety flag that allows an `allow` ACL matching everyone (`0.0.0.0/0`, `::/0`, or `invert = true`) and silences the warning about very wide allow ranges. For an IP allow-list use a `deny` ACL with `invert = true` on the allowed subnets instead. | `bool` | `false` | no |
 | <a name="input_backends"></a> [backends](#input\_backends) | Backends keyed by a stable reference (`^[a-z][a-z0-9-]{0,30}$`), each created as `<name>-<key>`:<br/>`forward_protocol` (`http` default or `tcp`), `forward_port`, `forward_port_algorithm` (`roundrobin` default, `leastconn`, `first`), `server_ips` (IPv4/IPv6, default none; the API accepts only private addresses and Scaleway-owned public addresses),<br/>`sticky_sessions` (`none` default, `cookie` with `sticky_sessions_cookie_name`, `table`), `proxy_protocol` (`none` default, `v1`, `v2`, `v2_ssl`, `v2_ssl_cn`),<br/>`timeout_server` (`5m`), `timeout_connect` (`5s`), `timeout_tunnel` (`15m`), `ssl_bridging` (TLS to the servers, `false`), `ignore_ssl_server_verify` (needs `ssl_bridging`, raises a warning),<br/>`on_marked_down_action` (`none` or `shutdown_sessions`), `failover_host`, `host`, `max_connections`, `max_retries` (3), and `health_check`:<br/>`type` (`tcp` default, `http`, `https`), `port` (default `forward_port`), `delay` (`60s`), `timeout` (`30s`), `max_retries` (2), `transient_delay` (`0.5s`), `send_proxy`,<br/>and for http/https `uri` (`/`), `method` (`GET`), `code` (200), `host_header`, `sni` (https). Durations look like `500ms`, `5s`, `2m`, `1h`.<br/>Changing the Load Balancer (zone) replaces every backend. | <pre>map(object({<br/>    forward_protocol            = optional(string, "http")<br/>    forward_port                = number<br/>    forward_port_algorithm      = optional(string, "roundrobin")<br/>    server_ips                  = optional(list(string), [])<br/>    sticky_sessions             = optional(string, "none")<br/>    sticky_sessions_cookie_name = optional(string)<br/>    proxy_protocol              = optional(string, "none")<br/>    timeout_server              = optional(string, "5m")<br/>    timeout_connect             = optional(string, "5s")<br/>    timeout_tunnel              = optional(string, "15m")<br/>    ssl_bridging                = optional(bool, false)<br/>    ignore_ssl_server_verify    = optional(bool, false)<br/>    on_marked_down_action       = optional(string, "none")<br/>    failover_host               = optional(string)<br/>    host                        = optional(string)<br/>    max_connections             = optional(number)<br/>    max_retries                 = optional(number, 3)<br/>    health_check = optional(object({<br/>      type            = optional(string, "tcp")<br/>      port            = optional(number)<br/>      delay           = optional(string, "60s")<br/>      timeout         = optional(string, "30s")<br/>      max_retries     = optional(number, 2)<br/>      transient_delay = optional(string, "0.5s")<br/>      send_proxy      = optional(bool, false)<br/>      uri             = optional(string, "/")<br/>      method          = optional(string, "GET")<br/>      code            = optional(number, 200)<br/>      host_header     = optional(string)<br/>      sni             = optional(string)<br/>    }), {})<br/>  }))</pre> | `{}` | no |
 | <a name="input_certificates"></a> [certificates](#input\_certificates) | Let's Encrypt certificates keyed by a stable reference (`^[a-z][a-z0-9-]{0,30}$`), each created as `<name>-<key>`: `common_name` and `subject_alternative_names` (default none) are lowercase fully qualified domain names without wildcard, and must already resolve to the public IP of the Load Balancer (use `ip_ids` to create the DNS record first). Requires `public_endpoint = true`. Custom (PEM) certificates are not supported: their private key would land in the state. Changing a name REPLACES the certificate (re-issue, Let's Encrypt rate limits apply). | <pre>map(object({<br/>    common_name               = string<br/>    subject_alternative_names = optional(list(string), [])<br/>  }))</pre> | `{}` | no |
@@ -246,7 +246,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_acl_ids"></a> [acl\_ids](#output\_acl\_ids) | IDs of the ACLs, keyed `<frontend key>/<acl key>`. |
 | <a name="output_backend_ids"></a> [backend\_ids](#output\_backend\_ids) | IDs of the backends, keyed like the `backends` input. |
 | <a name="output_certificate_ids"></a> [certificate\_ids](#output\_certificate\_ids) | IDs of the Let's Encrypt certificates, keyed like the `certificates` input. |
